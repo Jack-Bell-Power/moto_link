@@ -1,0 +1,19 @@
+{
+  "project": "moto_link",
+  "platform": "ios",
+  "github": {
+    "owner": "Jack-Bell-Power",
+    "repo": "moto_link"
+  },
+  "provider": "github",
+  "codemagic": {},
+  "bitrise": {},
+  "ios": {},
+  "flutter": {
+    "version": "3.50.3",
+    "watch": {}
+  },
+  "reactNative": {},
+  "kmp": {},
+  "mobai": {}
+}
