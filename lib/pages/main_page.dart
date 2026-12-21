@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:native_liquid_glass/native_liquid_glass.dart';
 
 import '../widgets/liquid_glass_tab_bar.dart';
 import 'home_page.dart';
@@ -16,10 +17,27 @@ class _MainPageState extends State<MainPage> {
 
   final List<Widget> _pages = const [HomePage(), MePage()];
 
+  Future<void> _onTabChanged(int index) async {
+    if (index == _currentIndex) return;
+
+    await NativeLiquidGlassLifecycle.suppressGlassEffects();
+
+    if (!mounted) {
+      await NativeLiquidGlassLifecycle.unsuppressGlassEffects();
+      return;
+    }
+
+    setState(() {
+      _currentIndex = index;
+    });
+
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+
+    await NativeLiquidGlassLifecycle.unsuppressGlassEffects();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bottomInset = MediaQuery.of(context).padding.bottom;
-
     return CupertinoPageScaffold(
       backgroundColor: const Color(0xFFF5F6F8),
       child: Stack(
@@ -27,17 +45,17 @@ class _MainPageState extends State<MainPage> {
           Positioned.fill(
             child: IndexedStack(index: _currentIndex, children: _pages),
           ),
+
           Positioned(
-            left: 24,
-            right: 24,
-            bottom: bottomInset + 12,
-            child: LiquidGlassTabBar(
-              currentIndex: _currentIndex,
-              onTap: (index) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: SafeArea(
+              top: false,
+              child: AppLiquidGlassTabBar(
+                currentIndex: _currentIndex,
+                onTap: _onTabChanged,
+              ),
             ),
           ),
         ],

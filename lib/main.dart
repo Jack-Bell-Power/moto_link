@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:native_liquid_glass/native_liquid_glass.dart';
 
 import 'pages/main_page.dart';
 
@@ -11,13 +12,16 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const CupertinoApp(
+    return CupertinoApp(
       debugShowCheckedModeBanner: false,
-      theme: CupertinoThemeData(
+      navigatorObservers: [
+        LiquidGlassNavigatorObserver(),
+      ],
+      theme: const CupertinoThemeData(
         brightness: Brightness.light,
         primaryColor: CupertinoColors.black,
       ),
-      home: MainPage(),
+      home: const MainPage(),
     );
   }
 }
