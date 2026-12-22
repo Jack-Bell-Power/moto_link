@@ -32,7 +32,7 @@ class AppLiquidGlassTabBar extends StatelessWidget {
       ],
       currentIndex: currentIndex,
       onTabSelected: onTap,
-      height: 72,
+      height: 60,
       showLabels: true,
     );
   }
