@@ -1,5 +1,4 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:native_liquid_glass/native_liquid_glass.dart';
 
 import '../widgets/liquid_glass_tab_bar.dart';
 import 'home_page.dart';
@@ -15,25 +14,17 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _currentIndex = 0;
 
-  final List<Widget> _pages = const [HomePage(), MePage()];
+  final List<Widget> _pages = const [
+    HomePage(),
+    MePage(),
+  ];
 
-  Future<void> _onTabChanged(int index) async {
+  void _onTabChanged(int index) {
     if (index == _currentIndex) return;
-
-    await NativeLiquidGlassLifecycle.suppressGlassEffects();
-
-    if (!mounted) {
-      await NativeLiquidGlassLifecycle.unsuppressGlassEffects();
-      return;
-    }
 
     setState(() {
       _currentIndex = index;
     });
-
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-
-    await NativeLiquidGlassLifecycle.unsuppressGlassEffects();
   }
 
   @override
@@ -43,9 +34,11 @@ class _MainPageState extends State<MainPage> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: IndexedStack(index: _currentIndex, children: _pages),
+            child: IndexedStack(
+              index: _currentIndex,
+              children: _pages,
+            ),
           ),
-
           Positioned(
             left: 0,
             right: 0,
