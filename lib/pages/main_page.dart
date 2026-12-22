@@ -14,10 +14,7 @@ class MainPage extends StatefulWidget {
 class _MainPageState extends State<MainPage> {
   int _currentIndex = 0;
 
-  final List<Widget> _pages = const [
-    HomePage(),
-    MePage(),
-  ];
+  final List<Widget> _pages = const [HomePage(), MePage()];
 
   void _onTabChanged(int index) {
     if (index == _currentIndex) return;
@@ -34,21 +31,15 @@ class _MainPageState extends State<MainPage> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: IndexedStack(
-              index: _currentIndex,
-              children: _pages,
-            ),
+            child: IndexedStack(index: _currentIndex, children: _pages),
           ),
           Positioned(
             left: 0,
             right: 0,
             bottom: 0,
-            child: SafeArea(
-              top: false,
-              child: AppLiquidGlassTabBar(
-                currentIndex: _currentIndex,
-                onTap: _onTabChanged,
-              ),
+            child: AppLiquidGlassTabBar(
+              currentIndex: _currentIndex,
+              onTap: _onTabChanged,
             ),
           ),
         ],
